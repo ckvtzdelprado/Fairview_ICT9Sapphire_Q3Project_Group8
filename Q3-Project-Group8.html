@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fare Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION BAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-warning">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">🛵 eSakay</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Fare Matrix</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Schedule</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Help</a>
+        </li>
+      </ul>
+
+      <a href="registration.html" class="btn btn-dark">Create Account</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ================= HEADER SECTION ================= -->
+<div class="container mt-4 text-center">
+    <h1>eSakay Fare Guide</h1>
+    <p>
+        Calculate your motorcycle taxi fare quickly and easily based on your selected
+        MRT Line 3 stations.
+    </p>
+</div>
+
+
+<!-- ================= FARE CALCULATOR ================= -->
+<div class="container mt-4">
+    <div class="card shadow p-4">
+
+        <h4 class="mb-3">Fare Calculator</h4>
+
+        <!-- PICKUP -->
+        <div class="mb-3">
+            <label class="form-label">Pickup Station</label>
+            <select id="pickup" class="form-select">
+                <option>North Avenue</option>
+                <option>Quezon Avenue</option>
+                <option>GMA Kamuning</option>
+                <option>Araneta Center-Cubao</option>
+                <option>Santolan-Annapolis</option>
+                <option>Ortigas</option>
+                <option>Shaw Boulevard</option>
+                <option>Boni</option>
+                <option>Guadalupe</option>
+                <option>Buendia</option>
+                <option>Ayala</option>
+                <option>Magallanes</option>
+                <option>Taft Avenue</option>
+            </select>
+        </div>
+
+        <!-- DROPOFF -->
+        <div class="mb-3">
+            <label class="form-label">Drop-off Station</label>
+            <select id="dropoff" class="form-select">
+                <option>North Avenue</option>
+                <option>Quezon Avenue</option>
+                <option>GMA Kamuning</option>
+                <option>Araneta Center-Cubao</option>
+                <option>Santolan-Annapolis</option>
+                <option>Ortigas</option>
+                <option>Shaw Boulevard</option>
+                <option>Boni</option>
+                <option>Guadalupe</option>
+                <option>Buendia</option>
+                <option>Ayala</option>
+                <option>Magallanes</option>
+                <option>Taft Avenue</option>
+            </select>
+        </div>
+
+        <!-- DISCOUNT -->
+        <div class="mb-3">
+            <label class="form-label">Passenger Type</label>
+            <select id="discount" class="form-select">
+                <option value="no">Regular</option>
+                <option value="yes">Student / Senior / PWD (20% Discount)</option>
+            </select>
+        </div>
+
+        <!-- COMPUTE BUTTON -->
+        <button onclick="computeFare()" class="btn btn-warning w-100">
+            Compute Fare
+        </button>
+
+        <!-- RESULT DISPLAY -->
+        <div class="mt-4">
+            <h5 id="result" class="text-success"></h5>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= HOW TO BOOK ================= -->
+<div class="container mt-5">
+    <h4>How to Book a Ride</h4>
+    <ol>
+        <li>Select your pickup station.</li>
+        <li>Choose your drop-off station.</li>
+        <li>Select your passenger type.</li>
+        <li>Click "Compute Fare".</li>
+        <li>Review your total fare.</li>
+    </ol>
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white text-center p-3 mt-5">
+    <p>Created by: YOUR NAME | Grade 9 - YOUR SECTION</p>
+    <p>
+        Sources:
+        <a href="https://www.metrolinemap.com/metro/manila/" target="_blank" class="text-warning">
+            Metro Line Map Manila
+        </a> |
+        <a href="https://www.w3schools.com/" target="_blank" class="text-warning">
+            W3Schools
+        </a>
+    </p>
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+// Base fare values
+var baseFare = 50;      // includes first 2KM
+var perKMrate = 15;     // rate per KM beyond 2KM
+var baseKM = 2;
+
+// MRT Line 3 stations array
+var stations = [
+"North Avenue",
+"Quezon Avenue",
+"GMA Kamuning",
+"Araneta Center-Cubao",
+"Santolan-Annapolis",
+"Ortigas",
+"Shaw Boulevard",
+"Boni",
+"Guadalupe",
+"Buendia",
+"Ayala",
+"Magallanes",
+"Taft Avenue"
+];
+
+// Function to compute fare
+function computeFare() {
+
+    var pickup = document.getElementById("pickup").value;
+    var dropoff = document.getElementById("dropoff").value;
+    var discount = document.getElementById("discount").value;
+
+    var pickupIndex = stations.indexOf(pickup);
+    var dropoffIndex = stations.indexOf(dropoff);
+
+    var distance = Math.abs(dropoffIndex - pickupIndex); // Math method used
+
+    var totalFare;
+
+    if (distance <= baseKM) {
+        totalFare = baseFare;
+    } else {
+        totalFare = baseFare + ((distance - baseKM) * perKMrate);
+    }
+
+    // Apply 20% discount
+    if (discount === "yes") {
+        totalFare = totalFare * 0.80;
+    }
+
+    // Output result
+    document.getElementById("result").innerHTML =
+        "Total Distance: " + distance + " KM <br>" +
+        "Total Fare: ₱" + totalFare.toFixed(2);
+}
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
