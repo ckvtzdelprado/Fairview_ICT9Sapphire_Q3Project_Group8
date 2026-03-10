@@ -1,217 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Fare Guide</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>eSakayMo Fare Guide</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+<style>
+body {
+    background: url("https://i.pinimg.com/control1/1200x/11/e4/e1/11e4e196642551ad33e024d5ff1402f7.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.card-custom {
+    background: rgba(0,0,0,0.75);
+    color: white;
+    border-radius: 15px;
+}
+
+.fare-box {
+    background: #001f5c;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+footer {
+    background: #000;
+    color: white;
+}
+</style>
+
 </head>
-
 <body>
 
-<!-- ================= NAVIGATION BAR ================= -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-warning">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold" href="#">🛵 eSakay</a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">eSakayMo</a>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
+
+    <div class="collapse navbar-collapse">
       <ul class="navbar-nav me-auto">
-        <li class="nav-item">
-          <a class="nav-link active" href="index.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Fare Matrix</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Schedule</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Help</a>
-        </li>
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Fare Matrix</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Help</a></li>
       </ul>
 
-      <a href="registration.html" class="btn btn-dark">Create Account</a>
+ <a href="registration.html" class="btn btn-primary">
+            Create Account
+        </a>
     </div>
   </div>
 </nav>
 
-
-<!-- ================= HEADER SECTION ================= -->
-<div class="container mt-4 text-center">
-    <h1>eSakay Fare Guide</h1>
-    <p>
-        Calculate your motorcycle taxi fare quickly and easily based on your selected
-        MRT Line 3 stations.
-    </p>
-</div>
-
-
-<!-- ================= FARE CALCULATOR ================= -->
-<div class="container mt-4">
-    <div class="card shadow p-4">
-
-        <h4 class="mb-3">Fare Calculator</h4>
-
-        <!-- PICKUP -->
-        <div class="mb-3">
-            <label class="form-label">Pickup Station</label>
-            <select id="pickup" class="form-select">
-                <option>North Avenue</option>
-                <option>Quezon Avenue</option>
-                <option>GMA Kamuning</option>
-                <option>Araneta Center-Cubao</option>
-                <option>Santolan-Annapolis</option>
-                <option>Ortigas</option>
-                <option>Shaw Boulevard</option>
-                <option>Boni</option>
-                <option>Guadalupe</option>
-                <option>Buendia</option>
-                <option>Ayala</option>
-                <option>Magallanes</option>
-                <option>Taft Avenue</option>
-            </select>
-        </div>
-
-        <!-- DROPOFF -->
-        <div class="mb-3">
-            <label class="form-label">Drop-off Station</label>
-            <select id="dropoff" class="form-select">
-                <option>North Avenue</option>
-                <option>Quezon Avenue</option>
-                <option>GMA Kamuning</option>
-                <option>Araneta Center-Cubao</option>
-                <option>Santolan-Annapolis</option>
-                <option>Ortigas</option>
-                <option>Shaw Boulevard</option>
-                <option>Boni</option>
-                <option>Guadalupe</option>
-                <option>Buendia</option>
-                <option>Ayala</option>
-                <option>Magallanes</option>
-                <option>Taft Avenue</option>
-            </select>
-        </div>
-
-        <!-- DISCOUNT -->
-        <div class="mb-3">
-            <label class="form-label">Passenger Type</label>
-            <select id="discount" class="form-select">
-                <option value="no">Regular</option>
-                <option value="yes">Student / Senior / PWD (20% Discount)</option>
-            </select>
-        </div>
-
-        <!-- COMPUTE BUTTON -->
-        <button onclick="computeFare()" class="btn btn-warning w-100">
-            Compute Fare
-        </button>
-
-        <!-- RESULT DISPLAY -->
-        <div class="mt-4">
-            <h5 id="result" class="text-success"></h5>
-        </div>
-
-    </div>
-</div>
-
-
-<!-- ================= HOW TO BOOK ================= -->
+<!-- MAIN CONTENT -->
 <div class="container mt-5">
-    <h4>How to Book a Ride</h4>
-    <ol>
-        <li>Select your pickup station.</li>
-        <li>Choose your drop-off station.</li>
-        <li>Select your passenger type.</li>
-        <li>Click "Compute Fare".</li>
-        <li>Review your total fare.</li>
-    </ol>
+<div class="card card-custom p-4">
+
+<h2 class="text-center mb-4">MRT Line 3 Fare Guide</h2>
+
+<!-- PICKUP -->
+<label class="form-label">Pick-Up Location</label>
+<select id="pickup" class="form-select mb-3">
+    <option value="0">North Avenue</option>
+    <option value="1">Quezon Avenue</option>
+    <option value="2">GMA Kamuning</option>
+    <option value="3">Cubao</option>
+    <option value="4">Santolan-Annapolis</option>
+    <option value="5">Ortigas</option>
+    <option value="6">Shaw Boulevard</option>
+    <option value="7">Boni</option>
+    <option value="8">Guadalupe</option>
+    <option value="9">Buendia</option>
+    <option value="10">Ayala</option>
+    <option value="11">Magallanes</option>
+    <option value="12">Taft Avenue</option>
+</select>
+
+<!-- DROPOFF -->
+<label class="form-label">Drop-Off Location</label>
+<select id="dropoff" class="form-select mb-3">
+    <option value="0">North Avenue</option>
+    <option value="1">Quezon Avenue</option>
+    <option value="2">GMA Kamuning</option>
+    <option value="3">Cubao</option>
+    <option value="4">Santolan-Annapolis</option>
+    <option value="5">Ortigas</option>
+    <option value="6">Shaw Boulevard</option>
+    <option value="7">Boni</option>
+    <option value="8">Guadalupe</option>
+    <option value="9">Buendia</option>
+    <option value="10">Ayala</option>
+    <option value="11">Magallanes</option>
+    <option value="12">Taft Avenue</option>
+</select>
+
+<!-- BUTTONS -->
+<div class="text-center mt-3">
+<button class="btn btn-warning me-2" onclick="calculateFare(false)">
+    Regular Fare
+</button>
+
+<button class="btn btn-dark" onclick="calculateFare(true)">
+    Discounted Fare (20% Off)
+</button>
+</div>
+
+<!-- DISPLAY -->
+<div class="fare-box mt-4 text-center">
+    <h3>Fare:</h3>
+    <h1 id="DisplayAns">₱ 0.00</h1>
+</div>
+
+</div>
 </div>
 
 
-<!-- ================= FOOTER ================= -->
-<footer class="bg-dark text-white text-center p-3 mt-5">
-    <p>Created by: YOUR NAME | Grade 9 - YOUR SECTION</p>
+<footer class="text-center p-3 mt-5">
+    <p>Cianna Del Prado & Maggie Chiong | Grade 9 - Sapphire | ©2026</p>
     <p>
-        Sources:
-        <a href="https://www.metrolinemap.com/metro/manila/" target="_blank" class="text-warning">
-            Metro Line Map Manila
-        </a> |
-        <a href="https://www.w3schools.com/" target="_blank" class="text-warning">
-            W3Schools
+        Source:
+        <a href="https://www.metrolinemap.com/metro/manila/" target="_blank" class="text-info">
+        Metro Line Map
         </a>
     </p>
 </footer>
 
-
-<!-- ================= JAVASCRIPT ================= -->
 <script>
+// Compute Fare Function
+function calculateFare(isDiscounted) {
 
-// Base fare values
-var baseFare = 50;      // includes first 2KM
-var perKMrate = 15;     // rate per KM beyond 2KM
-var baseKM = 2;
+    let pickup = parseInt(document.getElementById("pickup").value);
+    let dropoff = parseInt(document.getElementById("dropoff").value);
 
-// MRT Line 3 stations array
-var stations = [
-"North Avenue",
-"Quezon Avenue",
-"GMA Kamuning",
-"Araneta Center-Cubao",
-"Santolan-Annapolis",
-"Ortigas",
-"Shaw Boulevard",
-"Boni",
-"Guadalupe",
-"Buendia",
-"Ayala",
-"Magallanes",
-"Taft Avenue"
-];
+    let basefare = 50;   // minimum fare includes first 2KM
+    let perKMrate = 15;  // cost per KM beyond 2KM
+    let baseKM = 2;      // distance included in base fare
 
-// Function to compute fare
-function computeFare() {
+    // prevent negative distance
+    let distance = Math.max(Math.abs(dropoff - pickup), 0);
 
-    var pickup = document.getElementById("pickup").value;
-    var dropoff = document.getElementById("dropoff").value;
-    var discount = document.getElementById("discount").value;
+    // extra KM beyond base
+    let extraKM = Math.max(distance - baseKM, 0);
 
-    var pickupIndex = stations.indexOf(pickup);
-    var dropoffIndex = stations.indexOf(dropoff);
+    // compute regular fare
+    let fare = basefare + (extraKM * perKMrate);
 
-    var distance = Math.abs(dropoffIndex - pickupIndex); // Math method used
-
-    var totalFare;
-
-    if (distance <= baseKM) {
-        totalFare = baseFare;
-    } else {
-        totalFare = baseFare + ((distance - baseKM) * perKMrate);
+    // apply 20% discount
+    if (isDiscounted) {
+        fare = fare * 0.8;
     }
 
-    // Apply 20% discount
-    if (discount === "yes") {
-        totalFare = totalFare * 0.80;
-    }
-
-    // Output result
-    document.getElementById("result").innerHTML =
-        "Total Distance: " + distance + " KM <br>" +
-        "Total Fare: ₱" + totalFare.toFixed(2);
+    document.getElementById("DisplayAns").innerHTML =
+        "₱ " + fare.toFixed(2);
 }
-
 </script>
-
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
